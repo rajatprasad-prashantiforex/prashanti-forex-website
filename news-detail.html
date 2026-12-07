@@ -779,6 +779,18 @@
             document.getElementById("post-heading-title").innerHTML = post.title?.rendered || "";
             document.getElementById("post-rendered-content").innerHTML = post.content?.rendered || "";
 
+            document.querySelectorAll("#post-rendered-content table").forEach((tbl) => {
+    if (!tbl.parentElement.classList.contains("table-responsive-wrap")) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-responsive-wrap";
+        wrapper.style.overflowX = "auto";
+        wrapper.style.margin = "24px 0";
+        tbl.parentNode.insertBefore(wrapper, tbl);
+        wrapper.appendChild(tbl);
+        tbl.style.margin = "0";
+    }
+});
+
             // 3. Featured Hero Image
             const heroBox = document.getElementById("article-hero-box");
             const heroImg = document.getElementById("post-featured-image");
